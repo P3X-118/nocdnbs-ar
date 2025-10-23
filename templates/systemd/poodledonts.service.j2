@@ -7,12 +7,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 #}
 
 [Unit]
-Description=PoodleDonts ({{ poodledonts_identifier }})
-{% for service in poodledonts_systemd_required_services_list %}
+Description=noCDNbs ({{ nocdnbs_identifier }})
+{% for service in nocdnbs_systemd_required_services_list %}
 Requires={{ service }}
 After={{ service }}
 {% endfor %}
-{% for service in poodledonts_systemd_wanted_services_list %}
+{% for service in nocdnbs_systemd_wanted_services_list %}
 Wants={{ service }}
 {% endfor %}
 DefaultDependencies=no
@@ -20,40 +20,40 @@ DefaultDependencies=no
 [Service]
 Type=simple
 Environment="HOME={{ devture_systemd_docker_base_systemd_unit_home_path }}"
-ExecStartPre=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} stop -t {{ devture_systemd_docker_base_container_stop_grace_time_seconds }} {{ poodledonts_identifier }} 2>/dev/null || true'
-ExecStartPre=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} rm {{ poodledonts_identifier }} 2>/dev/null || true'
+ExecStartPre=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} stop -t {{ devture_systemd_docker_base_container_stop_grace_time_seconds }} {{ nocdnbs_identifier }} 2>/dev/null || true'
+ExecStartPre=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} rm {{ nocdnbs_identifier }} 2>/dev/null || true'
 
 ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       --rm \
-      --name={{ poodledonts_identifier }} \
+      --name={{ nocdnbs_identifier }} \
       --log-driver=none \
-      --user={{ poodledonts_uid }}:{{ poodledonts_gid }} \
+      --user={{ nocdnbs_uid }}:{{ nocdnbs_gid }} \
       --cap-drop=ALL \
       --read-only \
-      --network={{ poodledonts_container_network }} \
-      {% if poodledonts_container_http_host_bind_port %}
-      -p {{ poodledonts_container_http_host_bind_port }}:{{ poodledonts_container_http_port }} \
+      --network={{ nocdnbs_container_network }} \
+      {% if nocdnbs_container_http_host_bind_port %}
+      -p {{ nocdnbs_container_http_host_bind_port }}:{{ nocdnbs_container_http_port }} \
       {% endif %}
-      --env-file={{ poodledonts_base_path }}/env \
-      --label-file={{ poodledonts_base_path }}/labels \
+      --env-file={{ nocdnbs_base_path }}/env \
+      --label-file={{ nocdnbs_base_path }}/labels \
       --tmpfs=/tmp:rw,noexec,nosuid,size=128m \
-      {% for arg in poodledonts_container_extra_arguments %}
+      {% for arg in nocdnbs_container_extra_arguments %}
       {{ arg }} \
       {% endfor %}
-      {{ poodledonts_container_image_self_build_name if poodledonts_container_image_self_build else poodledonts_container_image }}
+      {{ nocdnbs_container_image_self_build_name if nocdnbs_container_image_self_build else nocdnbs_container_image }}
 
-{% for network in poodledonts_container_additional_networks %}
-ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} network connect {{ network }} {{ poodledonts_identifier }}
+{% for network in nocdnbs_container_additional_networks %}
+ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} network connect {{ network }} {{ nocdnbs_identifier }}
 {% endfor %}
 
-ExecStart={{ devture_systemd_docker_base_host_command_docker }} start --attach {{ poodledonts_identifier }}
+ExecStart={{ devture_systemd_docker_base_host_command_docker }} start --attach {{ nocdnbs_identifier }}
 
-ExecStop=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} stop -t {{ devture_systemd_docker_base_container_stop_grace_time_seconds }} {{ poodledonts_identifier }} 2>/dev/null || true'
-ExecStop=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} rm {{ poodledonts_identifier }} 2>/dev/null || true'
+ExecStop=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} stop -t {{ devture_systemd_docker_base_container_stop_grace_time_seconds }} {{ nocdnbs_identifier }} 2>/dev/null || true'
+ExecStop=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} rm {{ nocdnbs_identifier }} 2>/dev/null || true'
 
 Restart=always
 RestartSec=30
-SyslogIdentifier={{ poodledonts_identifier }}
+SyslogIdentifier={{ nocdnbs_identifier }}
 
 [Install]
 WantedBy=multi-user.target

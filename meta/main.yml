@@ -2,9 +2,9 @@
 galaxy_info:
   author: Suguru Hirahara
   company: progressiv
-  role_name: poodledonts
+  role_name: nocdnbs
   namespace: progressiv
-  description: PoodleDonts
+  description: noCDNbs
   platforms:
     - name: Debian
       versions:

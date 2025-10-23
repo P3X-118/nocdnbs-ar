@@ -16,47 +16,47 @@ SPDX-FileCopyrightText: 2024 - 2025 Suguru Hirahara
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-# Setting up PoodleDonts
+# Setting up noCDNbs
 
-This is an [Ansible](https://www.ansible.com/) role which installs [PoodleDonts](https://app.radicle.xyz/nodes/seed.radicle.garden/rad%3Az4JAZNsXXS8yVoW8NuvAgNEHfbgTc) (a fork of [the original repository](https://git.private.coffee/PrivateCoffee/poodledonts)) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
+This is an [Ansible](https://www.ansible.com/) role which installs [noCDNbs](https://app.radicle.xyz/nodes/seed.radicle.garden/rad%3Az4JAZNsXXS8yVoW8NuvAgNEHfbgTc) (a fork of [the original repository](https://git.private.coffee/PrivateCoffee/nocdnbs)) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
-PoodleDonts allows you to use Google Fonts without exposing your IP address, browsing habits, and other browser fingerprinting data to the website.
+noCDNbs allows you to use Google Fonts without exposing your IP address, browsing habits, and other browser fingerprinting data to the website.
 
-See the project's [documentation](https://app.radicle.xyz/nodes/seed.radicle.garden/rad%3Az4MgJseWRZ9FL3Mh6ASufmi1RJoVh/tree/README.md) to learn what PoodleDonts does and why it might be useful to you.
+See the project's [documentation](https://app.radicle.xyz/nodes/seed.radicle.garden/rad%3Az4MgJseWRZ9FL3Mh6ASufmi1RJoVh/tree/README.md) to learn what noCDNbs does and why it might be useful to you.
 
 ## Adjusting the playbook configuration
 
-To enable PoodleDonts with this role, add the following configuration to your `vars.yml` file.
+To enable noCDNbs with this role, add the following configuration to your `vars.yml` file.
 
 **Note**: the path should be something like `inventory/host_vars/mash.example.com/vars.yml` if you use the [MASH Ansible playbook](https://github.com/mother-of-all-self-hosting/mash-playbook).
 
 ```yaml
 ########################################################################
 #                                                                      #
-# poodledonts                                                          #
+# nocdnbs                                                              #
 #                                                                      #
 ########################################################################
 
-poodledonts_enabled: true
+nocdnbs_enabled: true
 
 ########################################################################
 #                                                                      #
-# /poodledonts                                                         #
+# /nocdnbs                                                             #
 #                                                                      #
 ########################################################################
 ```
 
 ### Set the hostname
 
-To enable PoodleDonts you need to set the hostname as well. To do so, add the following configuration to your `vars.yml` file. Make sure to replace `example.com` with your own value.
+To enable noCDNbs you need to set the hostname as well. To do so, add the following configuration to your `vars.yml` file. Make sure to replace `example.com` with your own value.
 
 ```yaml
-poodledonts_hostname: "example.com"
+nocdnbs_hostname: "example.com"
 ```
 
 After adjusting the hostname, make sure to adjust your DNS records to point the domain to your server.
 
-**Note**: hosting PoodleDonts under a subpath (by configuring the `poodledonts_path_prefix` variable) does not seem to be possible due to PoodleDonts's technical limitations.
+**Note**: hosting noCDNbs under a subpath (by configuring the `nocdnbs_path_prefix` variable) does not seem to be possible due to noCDNbs's technical limitations.
 
 ## Installing
 
@@ -70,10 +70,10 @@ If you use the MASH playbook, the shortcut commands with the [`just` program](ht
 
 ## Usage
 
-After running the command for installation, PoodleDonts becomes available at the specified hostname like `https://example.com`.
+After running the command for installation, noCDNbs becomes available at the specified hostname like `https://example.com`.
 
 ## Troubleshooting
 
 ### Check the service's logs
 
-You can find the logs in [systemd-journald](https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html) by logging in to the server with SSH and running `journalctl -fu poodledonts` (or how you/your playbook named the service, e.g. `mash-poodledonts`).
+You can find the logs in [systemd-journald](https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html) by logging in to the server with SSH and running `journalctl -fu nocdnbs` (or how you/your playbook named the service, e.g. `mash-nocdnbs`).

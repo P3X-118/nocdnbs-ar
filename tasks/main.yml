@@ -4,24 +4,24 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-- name: Perform PoodleDonts installation tasks
-  when: poodledonts_enabled | bool
+- name: Perform noCDNbs installation tasks
+  when: nocdnbs_enabled | bool
   tags:
     - setup-all
-    - setup-poodledonts
+    - setup-nocdnbs
     - install-all
-    - install-poodledonts
+    - install-nocdnbs
   block:
-    - name: Validate PoodleDonts configuration
+    - name: Validate noCDNbs configuration
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_config.yml"
-    - name: Install PoodleDonts
+    - name: Install noCDNbs
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
 
-- name: Perform PoodleDonts uninstallation tasks
-  when: not poodledonts_enabled | bool
+- name: Perform noCDNbs uninstallation tasks
+  when: not nocdnbs_enabled | bool
   tags:
     - setup-all
-    - setup-poodledonts
+    - setup-nocdnbs
   block:
-    - name: Uninstall PoodleDonts
+    - name: Uninstall noCDNbs
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall.yml"
