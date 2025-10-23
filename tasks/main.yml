@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2025 Suguru Hirahara
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+- name: Perform PoodleDonts installation tasks
+  when: poodledonts_enabled | bool
+  tags:
+    - setup-all
+    - setup-poodledonts
+    - install-all
+    - install-poodledonts
+  block:
+    - name: Validate PoodleDonts configuration
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_config.yml"
+    - name: Install PoodleDonts
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
+
+- name: Perform PoodleDonts uninstallation tasks
+  when: not poodledonts_enabled | bool
+  tags:
+    - setup-all
+    - setup-poodledonts
+  block:
+    - name: Uninstall PoodleDonts
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall.yml"
