@@ -53,7 +53,7 @@ nocdnbs_container_http_host_bind_port: ""
 nocdnbs_container_network: "{{ nocdnbs_identifier }}"
 
 # The port number in the container
-nocdnbs_container_http_port: 5000
+nocdnbs_container_http_port: 5679
 
 # A list of additional container networks that the container would be connected to.
 # The role does not create these networks, so make sure they already exist.
