@@ -35,12 +35,12 @@ nocdnbs_container_image: "{{ nocdnbs_container_image_registry_prefix }}shirahara
 nocdnbs_container_image_tag: "{{ nocdnbs_version }}"
 nocdnbs_container_image_registry_prefix: "{{ nocdnbs_container_image_registry_prefix_upstream }}"
 nocdnbs_container_image_registry_prefix_upstream: "{{ nocdnbs_container_image_registry_prefix_upstream_default }}"
-nocdnbs_container_image_registry_prefix_upstream_default: ghcr.io/
+nocdnbs_container_image_registry_prefix_upstream_default: ""
 nocdnbs_container_image_force_pull: "{{ nocdnbs_container_image.endswith(':latest') }}"
 
 nocdnbs_container_image_self_build: true
 nocdnbs_container_image_self_build_name: "shirahara/nocdnbs:{{ nocdnbs_container_image_self_build_repo_version }}"
-nocdnbs_container_image_self_build_repo: "https://seed.radicle.garden/z4JAZNsXXS8yVoW8NuvAgNEHfbgTc.git"
+nocdnbs_container_image_self_build_repo: "https://seed.radicle.garden/z3HEG7KePQVAbZXSdn7tGNb7FVDqL.git"
 nocdnbs_container_image_self_build_repo_version: "{{ nocdnbs_version if nocdnbs_version != 'latest' else 'main' }}"
 nocdnbs_container_image_self_build_src_files_path: "{{ nocdnbs_base_path }}/docker-src"
 
