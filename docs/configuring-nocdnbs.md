@@ -20,7 +20,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 This is an [Ansible](https://www.ansible.com/) role which installs [noCDNbs](https://app.radicle.xyz/nodes/seed.radicle.garden/rad%3Az3HEG7KePQVAbZXSdn7tGNb7FVDqL) (a fork of [the original repository](https://git.private.coffee/PrivateCoffee/nocdnbs)) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
-noCDNbs allows you to use Google Fonts without exposing your IP address, browsing habits, and other browser fingerprinting data to the website.
+noCDNbs allows you to use cdnjs without exposing your IP address, browsing habits, and other browser fingerprinting data to Cloudflare.
 
 See the project's [documentation](https://app.radicle.xyz/nodes/seed.radicle.garden/rad%3Az4MgJseWRZ9FL3Mh6ASufmi1RJoVh/tree/README.md) to learn what noCDNbs does and why it might be useful to you.
 
