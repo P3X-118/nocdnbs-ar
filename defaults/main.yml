@@ -118,7 +118,7 @@ nocdnbs_container_labels_additional_labels: "{{ nocdnbs_container_labels_additio
 nocdnbs_container_labels_additional_labels_auto: {}
 nocdnbs_container_labels_additional_labels_custom: {}
 
-# A list of extra arguments to pass to the container (`docker run` command)
+# A list of extra arguments to pass to the container (`docker create` command)
 nocdnbs_container_extra_arguments: "{{ nocdnbs_container_extra_arguments_auto + nocdnbs_container_extra_arguments_custom }}"
 nocdnbs_container_extra_arguments_auto: []
 nocdnbs_container_extra_arguments_custom: []
