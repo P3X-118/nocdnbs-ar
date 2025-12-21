@@ -24,7 +24,7 @@ nocdnbs_scheme: https
 # The hostname at which noCDNbs is served.
 nocdnbs_hostname: ""
 
-# The path at which noCDNbs is exposed.
+# The path at which noCDNbs is served.
 # This value must either be `/` or not end with a slash (e.g. `/nocdnbs`).
 #
 # Hosting noCDNbs under a subpath does not seem to be possible due to noCDNbs's
