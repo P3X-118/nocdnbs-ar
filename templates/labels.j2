@@ -56,4 +56,6 @@ traefik.http.routers.{{ nocdnbs_identifier }}.tls.certResolver={{ nocdnbs_contai
 traefik.http.services.{{ nocdnbs_identifier }}.loadbalancer.server.port={{ nocdnbs_container_http_port }}
 {% endif %}
 
-{{ nocdnbs_container_labels_additional_labels }}
+{% for arg in nocdnbs_container_labels_additional_labels %}
+{{ arg }}
+{% endfor %}
