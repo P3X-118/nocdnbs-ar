@@ -1,7 +1,7 @@
 {#
 SPDX-FileCopyrightText: 2023 Slavi Pantaleev
 SPDX-FileCopyrightText: 2024 Nikita Chernyi
-SPDX-FileCopyrightText: 2025 Suguru Hirahara
+SPDX-FileCopyrightText: 2025, 2026 Suguru Hirahara
 
 SPDX-License-Identifier: AGPL-3.0-or-later
 #}
@@ -40,7 +40,7 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       {% for arg in nocdnbs_container_extra_arguments %}
       {{ arg }} \
       {% endfor %}
-      {{ nocdnbs_container_image_self_build_name if nocdnbs_container_image_self_build else nocdnbs_container_image }}
+      {{ nocdnbs_container_image_self_build_name }}
 
 {% for network in nocdnbs_container_additional_networks %}
 ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} network connect {{ network }} {{ nocdnbs_identifier }}

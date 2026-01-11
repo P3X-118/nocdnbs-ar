@@ -1,20 +1,20 @@
-# SPDX-FileCopyrightText: 2023 - 2024 Nikita Chernyi
-# SPDX-FileCopyrightText: 2023 - 2025 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2023, 2024 Nikita Chernyi
+# SPDX-FileCopyrightText: 2023-2025 Slavi Pantaleev
 # SPDX-FileCopyrightText: 2024 Sergio Durigan Junior
 # SPDX-FileCopyrightText: 2025 MASH project contributors
-# SPDX-FileCopyrightText: 2025 Suguru Hirahara
+# SPDX-FileCopyrightText: 2025, 2026 Suguru Hirahara
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-# Project source code URL: https://app.radicle.xyz/nodes/seed.radicle.garden/rad%3Az3HEG7KePQVAbZXSdn7tGNb7FVDqL
+# Project source code URL: https://git.private.coffee/PrivateCoffee/nocdnbs
 
 nocdnbs_enabled: true
 
 nocdnbs_identifier: nocdnbs
 nocdnbs_base_path: "/{{ nocdnbs_identifier }}"
 
-nocdnbs_version: v2025.10.0
+nocdnbs_version: 2096249f93e591804b7188640858399a87fc4b49
 
 nocdnbs_uid: ""
 nocdnbs_gid: ""
@@ -31,20 +31,13 @@ nocdnbs_hostname: ""
 # technical limitations.
 nocdnbs_path_prefix: /
 
-nocdnbs_container_image: "{{ nocdnbs_container_image_registry_prefix }}shirahara/nocdnbs:{{ nocdnbs_container_image_tag }}"
-nocdnbs_container_image_tag: "{{ nocdnbs_version }}"
-nocdnbs_container_image_registry_prefix: "{{ nocdnbs_container_image_registry_prefix_upstream }}"
-nocdnbs_container_image_registry_prefix_upstream: "{{ nocdnbs_container_image_registry_prefix_upstream_default }}"
-nocdnbs_container_image_registry_prefix_upstream_default: ""
-nocdnbs_container_image_force_pull: "{{ nocdnbs_container_image.endswith(':latest') }}"
-
-nocdnbs_container_image_self_build: true
-nocdnbs_container_image_self_build_name: "shirahara/nocdnbs:{{ nocdnbs_container_image_self_build_repo_version }}"
-nocdnbs_container_image_self_build_repo: "https://seed.radicle.garden/z3HEG7KePQVAbZXSdn7tGNb7FVDqL.git"
+# NOTE: the Docker image is not provided by the developers
+nocdnbs_container_image_self_build_name: "privatecoffee/nocdnbs:{{ nocdnbs_container_image_self_build_repo_version }}"
+nocdnbs_container_image_self_build_repo: "https://git.private.coffee/PrivateCoffee/nocdnbs.git"
 nocdnbs_container_image_self_build_repo_version: "{{ nocdnbs_version if nocdnbs_version != 'latest' else 'main' }}"
 nocdnbs_container_image_self_build_src_files_path: "{{ nocdnbs_base_path }}/docker-src"
 
-# Controls whether the container exposes its HTTP port (tcp/8080 in the container).
+# Controls whether the container exposes its HTTP port (tcp/5679 in the container).
 #
 # Takes an "<ip>:<port>" or "<port>" value (e.g. "127.0.0.1:2586"), or empty string to not expose.
 nocdnbs_container_http_host_bind_port: ""
