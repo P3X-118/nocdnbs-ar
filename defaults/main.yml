@@ -19,6 +19,7 @@ nocdnbs_version: 2096249f93e591804b7188640858399a87fc4b49
 nocdnbs_uid: ""
 nocdnbs_gid: ""
 
+# The scheme used for serving noCDNbs.
 nocdnbs_scheme: https
 
 # The hostname at which noCDNbs is served.
