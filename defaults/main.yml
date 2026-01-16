@@ -112,6 +112,9 @@ nocdnbs_container_labels_additional_labels: "{{ nocdnbs_container_labels_additio
 nocdnbs_container_labels_additional_labels_auto: []
 nocdnbs_container_labels_additional_labels_custom: []
 
+# Specify the size of the container's tmpfs volume
+nocdnbs_container_tmpfs_tmp_size: 128m
+
 # A list of extra arguments to pass to the container (`docker create` command)
 nocdnbs_container_extra_arguments: "{{ nocdnbs_container_extra_arguments_auto + nocdnbs_container_extra_arguments_custom }}"
 nocdnbs_container_extra_arguments_auto: []
