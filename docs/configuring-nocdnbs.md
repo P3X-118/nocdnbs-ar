@@ -18,7 +18,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Setting up noCDNbs
 
-This is an [Ansible](https://www.ansible.com/) role which installs [noCDNbs](https://app.radicle.xyz/nodes/seed.radicle.garden/rad%3Az3HEG7KePQVAbZXSdn7tGNb7FVDqL) (a fork of [the original repository](https://git.private.coffee/PrivateCoffee/nocdnbs)) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
+This is an [Ansible](https://www.ansible.com/) role which installs [noCDNbs](https://git.private.coffee/PrivateCoffee/nocdnbs) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
 noCDNbs allows you to use cdnjs without exposing your IP address, browsing habits, and other browser fingerprinting data to Cloudflare.
 
