@@ -24,6 +24,7 @@
   with_items:
     - env
     - labels
+  register: nocdnbs_support_files_result
 
 - name: Ensure noCDNbs repository is present on self-build
   ansible.builtin.git:
@@ -66,6 +67,7 @@
       path: "{{ nocdnbs_container_image_self_build_src_files_path }}"
       pull: true
       args:
+  register: nocdnbs_container_image_build_result
 
 - name: Ensure noCDNbs container network is created via community.docker.docker_network
   when: devture_systemd_docker_base_container_network_creation_method == 'ansible-module'
@@ -93,3 +95,13 @@
     src: "{{ role_path }}/templates/systemd/nocdnbs.service.j2"
     dest: "{{ devture_systemd_docker_base_systemd_path }}/{{ nocdnbs_identifier }}.service"
     mode: "0644"
+  register: nocdnbs_systemd_service_result
+
+- name: Determine whether noCDNbs needs a restart
+  ansible.builtin.set_fact:
+    nocdnbs_restart_necessary: >-
+      {{
+        nocdnbs_support_files_result.changed | default(false)
+        or nocdnbs_systemd_service_result.changed | default(false)
+        or nocdnbs_container_image_build_result.changed | default(false)
+      }}
